@@ -23,6 +23,7 @@ export type Database = {
           last_sync: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           bank: string
@@ -39,20 +40,77 @@ export type Database = {
           last_sync?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "bank_connections_profile_cleanup_fk"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      investments: {
+        Row: {
+          amount: number
+          asset_class: string
+          created_at: string
+          date: string
+          external_id: string | null
+          id: string
+          institution: string
+          name: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          asset_class: string
+          created_at?: string
+          date: string
+          external_id?: string | null
+          id?: string
+          institution?: string
+          name: string
+          user_id?: string
+        }
+        Update: {
+          amount?: number
+          asset_class?: string
+          created_at?: string
+          date?: string
+          external_id?: string | null
+          id?: string
+          institution?: string
+          name?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "investments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
+          avatar_path: string | null
           created_at: string
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
+          avatar_path?: string | null
           created_at?: string
           id: string
           name?: string
         }
         Update: {
+          avatar_path?: string | null
           created_at?: string
           id?: string
           name?: string
@@ -71,6 +129,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category: string
@@ -93,7 +152,15 @@ export type Database = {
           type?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "transactions_profile_cleanup_fk"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {

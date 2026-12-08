@@ -1,4 +1,6 @@
 # VERBA
+- [x] Criar perfil com foto privada, edição de nome/e-mail/senha, exportação dos dados e exclusão definitiva da própria conta; 32 testes automáticos aprovados.
+- [ ] Testar perfil e exclusão na conta temporária e conferir telas de computador e celular — autorização para criar conta de teste recusada.
 - [x] Atualizar README com documentação do TCC, melhorias realizadas, limitações e tutorial de execução local.
 - [x] Deixar novos cadastros zerados e remover histórico fictício; cálculos verificados por testes.
 - [x] Exportar relatório das transações em CSV compatível com Excel brasileiro.
@@ -8,3 +10,7 @@
 - [x] Implementar busca, filtros, inclusão, exclusão e tema claro/escuro.
 - [x] Verificar cálculos e fluxo completo em telas grandes e pequenas.
 - [x] Adicionar filtro por mês/ano sincronizando cartões, gráficos, tabela e exportação CSV.
+- [x] Sincronizar investimentos da Pluggy e atualizar ativos importados sem duplicatas.
+- [x] Calcular reserva de emergência pela média de despesas dos últimos seis meses e meta de seis meses.
+- [x] Aprovar 42 testes automáticos, incluindo paginação da Pluggy, classes de ativos, deduplicação e cálculos da reserva.
+- [ ] Testar a sincronização real e o painel logado — aguarda autorização para criar uma conta temporária de teste.

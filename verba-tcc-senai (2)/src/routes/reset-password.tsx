@@ -7,7 +7,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { Brand } from '@/features/finance/brand';
 export const Route = createFileRoute('/reset-password')({
-  head: () => ({ meta: [{ title: 'Nova senha | VERBA' }, { name: 'description', content: 'Defina uma nova senha para sua conta VERBA.' }] }),
+  head: () => ({ meta: [{ title: 'Nova senha | VERBA' }, { name: 'description', content: 'Defina uma nova senha para sua conta VERBA.' }, { property: 'og:title', content: 'Nova senha | VERBA' }, { property: 'og:description', content: 'Recupere o acesso à sua conta VERBA com uma nova senha.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }),
   component: ResetPassword,
 });
 function ResetPassword() {

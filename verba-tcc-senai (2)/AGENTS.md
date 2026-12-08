@@ -36,3 +36,7 @@ use the editor.
 <!-- AGENT-MEMORY:END -->
 
 - Apply the selected period through the shared pure finance model before rendering summaries, charts, table rows and CSV exports, so all outputs describe the same month and year.
+- Open Finance uses Pluggy: secrets stay in src/lib/pluggy.server.ts, the widget loads from Pluggy's CDN in the browser, and imported transactions are saved under the signed-in user's RLS session so data stays isolated.
+- Profile photos use owner-folder RLS in a private bucket and refreshed signed URLs; keep files private to prevent exposing account identities.
+- Own-account deletion revalidates Auth, derives the target only from the session, removes private photos, then deletes Auth with cascading profile/financial foreign keys; never accept a target user ID from the client.
+- Investments live in their own `investments` table (owner RLS, cascade from profiles) with pure math in src/features/finance/investments.ts, kept out of transaction totals so cash flow and wealth stay separate; include it in account export.
